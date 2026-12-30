@@ -1,0 +1,21 @@
+name: preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          python-version: "3.12"
+      - run: uv sync --python 3.12
+      - run: uv run pytest tests/python/test_example_cheat_the_test.py -q -s
+      - run: uv run pytest tests/python -q

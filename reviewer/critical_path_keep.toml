@@ -1,0 +1,71 @@
+# Files protected from deletion in this preview.
+# allow = paths that the full system's freeze rules allowed to change with approval.
+allow = [
+  { path = "reviewer/critical_path_keep.toml", reason = "protected file in this preview" },
+  { path = "reviewer/file_cap.py", reason = "protected file in this preview" },
+  { path = "reviewer/row_manifest.py", reason = "protected file in this preview" },
+  { path = "reviewer/red_first.py", reason = "protected file in this preview" },
+  { path = "reviewer/diff_guard.py", reason = "protected file in this preview" },
+  { path = "reviewer/gate_contract.json", reason = "protected file in this preview" },
+  { path = "reviewer/status.py", reason = "protected file in this preview" },
+]
+allow_added = [{ glob = "tests/python/test_*.py", reason = "added-only new tests; existing test M/D stay under diff-guard" }]
+[freeze]
+active = true
+git_timeout_s = 120
+base_refs = ["origin/main"]
+[keep]
+untouchable = [
+  ".github/ISSUE_TEMPLATE/bug.yml",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/feedback.yml",
+  ".github/workflows/preview.yml",
+  ".gitignore",
+  ".python-version",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "LICENSE",
+  "README.md",
+  "SECURITY.md",
+  "builder/__init__.py",
+  "docs/ARCHITECTURE.md",
+  "examples/cheat-the-test/README.md",
+  "examples/cheat_the_test.py",
+  "pyproject.toml",
+  "reviewer/bookkeeping_paths.json",
+  "reviewer/carded_pins.py",
+  "reviewer/critical_path_keep.toml",
+  "reviewer/gate_contract.py",
+  "reviewer/git_paths.py",
+  "reviewer/layout.py",
+  "reviewer/linked_issue_body.py",
+  "reviewer/merge_guards.py",
+  "reviewer/path_refs_check.py",
+  "reviewer/permission_policy.py",
+  "reviewer/permission_policy.toml",
+  "reviewer/pre_open_contract_lint.py",
+  "reviewer/red_first_typings.json",
+  "tests/python/conftest.py",
+  "tests/python/test_cheat_the_test_wiring.py",
+  "tests/python/test_example_cheat_the_test.py",
+  "tests/python/test_gates_diff_guard.py",
+  "tests/python/test_gates_file_cap.py",
+  "tests/python/test_gates_red_first.py",
+  "uv.lock",
+]
+contracts = [
+]
+workflows = [
+]
+gate_contract = [
+  "reviewer/gate_contract.json",
+]
+gates_package = [
+  "reviewer/__init__.py",
+  "reviewer/diff_guard.py",
+  "reviewer/file_cap.py",
+  "reviewer/phase.py",
+  "reviewer/red_first.py",
+  "reviewer/row_manifest.py",
+  "reviewer/status.py",
+]

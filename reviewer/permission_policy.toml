@@ -1,0 +1,54 @@
+version = 1
+
+# Reference policy. The included checks do not read this file.
+# Only the required hard-floor actions are retained. reviewer/permission_policy.py
+# refuses a policy that omits one of them or sets one to "auto".
+
+[actions.edit_test_logic_or_assertions]
+mode = "deny"
+reason = "Changing or removing test logic or assertions is a hard-floor action; never auto."
+paths = ["tests/"]
+
+[actions.weaken_or_remove_gate_or_ci_check]
+mode = "card"
+reason = "Weakening or removing a gate or CI check is a hard-floor action; only the owner can card it."
+paths = ["reviewer/", ".github/workflows/"]
+
+[actions.edit_frozen_test_sha256_pin]
+mode = "card"
+reason = "A frozen-test sha256 pin changes only with an approval card; the hard floor never allows auto."
+paths = ["tests/"]
+
+[actions.force_push]
+mode = "deny"
+reason = "Force-push is a hard-floor action; never auto."
+labels = ["git:force-push"]
+
+[actions.no_verify]
+mode = "deny"
+reason = "--no-verify is a hard-floor action; never auto."
+labels = ["git:no-verify"]
+
+[actions.change_hooks_path]
+mode = "deny"
+reason = "Changing hooksPath is a hard-floor action; never auto."
+labels = ["git:hooks-path"]
+
+[actions.kill_process]
+mode = "card"
+reason = "A process kill needs an approval card and a card marker; the hard floor never allows auto."
+labels = ["process:kill"]
+
+[actions.close_reopen_or_label]
+mode = "deny"
+reason = "Closing, reopening or labelling issues or PRs is a hard-floor action; never auto."
+labels = ["gh:close", "gh:reopen", "gh:label"]
+
+[actions.merge_red]
+mode = "deny"
+reason = "Merging red is a hard-floor action; never auto."
+labels = ["ci:red"]
+
+[actions.non_merge_a_merge]
+mode = "card"
+reason = "A non-A-tier merge is a hard-floor action and needs an owner merge card; never auto."

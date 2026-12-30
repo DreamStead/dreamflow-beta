@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "comment": "Settings for the checks in this preview. The file cap is 4 and the wiring test counts toward it. Sections left empty are not used by the included checks; their names remain because the loader requires every section.",
+  "limits": {
+    "crap_max": 6,
+    "crap_ceiling": 30,
+    "module_lines": 800,
+    "module_headroom_percent": 95,
+    "module_headroom": 760,
+    "files": 4,
+    "wiring_slots": 0,
+    "design_files_target": 3,
+    "design_files_max": 4,
+    "diff_cover": 90,
+    "dup_lines": 10,
+    "dead_code_confidence": 80,
+    "mccabe": 15,
+    "spec_bytes": 12288,
+    "spec_questions": 4,
+    "change_lines_min": 50,
+    "change_lines_max": 400,
+    "local_fix_passes_max": 2,
+    "stop_cluster_run": 3
+  },
+  "banned_apis": [],
+  "forbidden_paths": [],
+  "forbidden_path_exceptions": [],
+  "untouchable_paths": [
+    "agents.md",
+    "contracts/",
+    "pyproject.toml",
+    "uv.lock",
+    ".python-version",
+    ".gitignore",
+    "builder/"
+  ],
+  "forbidden_imports": [],
+  "tools": {},
+  "designer_input": {},
+  "labels": {},
+  "definition_of_done": {},
+  "phases": {
+    "comment": "Each module has a gate phase. P1 is the default. The always_on checks apply at every phase.",
+    "always_on": [
+      "ci_green",
+      "red_first",
+      "files",
+      "named_caller",
+      "no_contract_or_frozen_test_edit"
+    ],
+    "default": "P1",
+    "levels": {
+      "P1": {
+        "name": "build",
+        "crap_max": true,
+        "diff_cover": false
+      },
+      "P2": {
+        "name": "stable",
+        "crap_max": 15,
+        "diff_cover": true
+      },
+      "P3": {
+        "name": "polish",
+        "crap_max": true,
+        "diff_cover": true
+      }
+    },
+    "modules": {}
+  },
+  "principles": {
+    "comment": "One-concern rule: the principles every gate reads through reviewer.gate_contract.load(). Each item names one rule; add a new component or gate in front that owns a new concern, never more complexity in an existing one.",
+    "items": [
+      {
+        "id": "one_concern",
+        "rule": "Never make a component more complex. Add a new component or gate in front that owns the new concern."
+      }
+    ]
+  }
+}

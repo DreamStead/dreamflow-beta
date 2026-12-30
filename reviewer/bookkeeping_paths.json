@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "comment": "Paths and one-level globs that do not count toward the file cap. Protected paths never qualify.",
+  "paths": [],
+  "globs": [
+    "docs/*.md"
+  ]
+}
